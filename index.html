@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>上海地铁票价地图与通勤计算器</title>
+<style>body{overflow-x:hidden}
+*{box-sizing:border-box}body{margin:0;background:#fcf7ec;color:#182e49;font:15px/1.62 "PingFang SC","Microsoft Yahei",system-ui,sans-serif;font-variant-numeric:tabular-nums}button,input,select,textarea{font:inherit;color:inherit}button,select,a{cursor:pointer}button,a.btn{border:1px solid #dfd5bf;background:#fffdf7;border-radius:8px;padding:7px 12px;line-height:1.55;text-decoration:none;display:inline-block}button:hover,a.btn:hover{border-color:#245a97}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e8a541;outline-offset:2px}button.on,button.primary,a.primary{color:white;background:#224e86;border-color:#224e86}a{color:#23558b;text-underline-offset:3px}main{max-width:1030px;margin:auto;padding:20px clamp(12px,3.3vw,36px) 32px}.storynav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}h1,h2,h3,p{margin:0}h1,h2{font-size:clamp(23px,3.9vw,36px);letter-spacing:-.04em;line-height:1.3;font-weight:900}h3{font-size:17px}p{margin:9px 0}strong,b{font-weight:800}.muted,small,.hint{color:#475f76;font-size:13px}.storynav{margin:0 0 10px}.storynav b{font-size:14px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{font-size:14px;padding:6px 11px;border-radius:20px}.sheet{background:#fffdf7;border-radius:17px;border:1px solid #e1d7c1;overflow:hidden}.maptools{padding:13px 15px 10px}.legend{font-size:13px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}.legend i{width:11px;height:11px;border-radius:50%;display:inline-block;margin-right:4px}.maparea{background:#fffaf0;position:relative;border-block:1px solid #e9deca}.maparea svg{width:100%;display:block;max-height:590px;touch-action:pan-y pinch-zoom;user-select:none}.zoom{position:absolute;right:9px;top:9px;display:grid;gap:4px}.zoom button{padding:3px 8px;font-size:17px;font-weight:800}.zoom button:last-child{font-size:12px;height:31px}.maplabel{font-size:16px;font-weight:800;paint-order:stroke;stroke:#fffaf0;stroke-width:5px;stroke-linejoin:round;pointer-events:none;fill:#233956}.tip{position:absolute;pointer-events:none;background:#162e4b;color:white;padding:8px 12px;font-size:13px;width:max-content;max-width:calc(100% - 12px);line-height:1.65;border-radius:8px;box-shadow:0 2px 8px #182e4930;z-index:3}.strip{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:15px 18px;background:#f6f6df}.strip strong{font-size:clamp(16px,2.6vw,21px)}.strip p{margin:3px 0;font-size:14px}.note{font-size:13px;padding:2px 0 6px;color:#455d72}section{scroll-margin:12px}.divider{height:3px;margin:28px 0 23px;background:linear-gradient(to right,#84a6cf 0 36%,#b5c879 36% 68%,#eab969 68%)}.form{padding:clamp(12px,2.5vw,24px);margin-top:14px;overflow:visible}.stations{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:9px;margin:12px 0}.field{min-width:0;position:relative}label,.label{display:block;font-size:14px;font-weight:750}input,select{font-size:16px;border:1px solid #c5b99e;border-radius:7px;background:white;width:100%;padding:10px 11px;min-height:43px;margin-top:5px}select{padding:8px}.swap{font-size:19px;min-height:45px}.list{position:absolute;top:100%;background:white;width:max(100%,180px);border-radius:9px;box-shadow:0 5px 18px #1233;z-index:6;max-height:226px;overflow:auto}.field:last-child .list{right:0}.list button{width:100%;text-align:left;border:none;border-radius:0;font-size:14px;display:flex;justify-content:space-between;gap:6px}.list button:hover,.list button.sel{background:#fcf7ec}.amount{display:grid;grid-template-columns:minmax(110px,1fr) 2fr;align-items:end;gap:15px;margin:15px 0}.amount .chips{align-self:center;margin-top:20px}.amount input{font-size:19px;font-weight:bold;padding:5px 10px}.amount .chips button{padding:5px 10px;font-size:13px}.mode{margin:0 0 10px}.mode button{font-size:13px}.banner{background:#193f6e;color:white;padding:20px 19px;border-radius:12px;margin:14px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:11px;flex-wrap:wrap}.banner span,.banner small{color:#e1edfb}.banner b{font-size:20px;display:block;color:#f3ecaa}.big{font-weight:900;font-size:clamp(30px,5vw,44px);letter-spacing:-1px;line-height:1.2}.bill{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bill div{background:#f7efd9;padding:12px;border-radius:9px}.bill strong{display:block;font-size:22px}.bill span{font-size:14px}.warn{background:#fff2d8;color:#754819;border-radius:7px;font-size:13px;padding:9px 12px}details{font-size:14px;padding:11px 0;border-top:1px solid #c4d2df}summary{cursor:pointer;font-weight:750}details p{margin:8px 0}footer{font-size:13px;max-width:1030px;margin:0 auto;padding:18px clamp(12px,3.3vw,36px) 32px;overflow-wrap:anywhere}#fulltext{width:100%;height:160px}[hidden]{display:none!important}#mapmessage{font-size:13px;max-width:660px;margin:6px 0 0}#choice{font-size:14px}#routeInfo{font-weight:700}#kmline{max-width:530px}.statKey{font-size:14px;font-weight:bold;color:#225487}.footnote{margin:12px 0}
+@media(max-width:570px){main{padding-top:14px}.maptools{padding:11px}.legend{gap:9px;font-size:12px}.maplabel{font-size:22px}.zoom{right:4px;top:4px}.zoom button{padding:1px 7px}.strip{padding:12px}.chips button{font-size:13px;padding:6px 9px}.stations{gap:5px}.stations input{font-size:16px;padding:9px 6px}.swap{padding:6px 8px}.amount{gap:9px;grid-template-columns:108px 1fr}.amount .chips{margin-top:15px;gap:5px}.bill div{padding:8px}.bill strong{font-size:19px}.bill span,.bill small{font-size:12px}.banner{padding:15px}.banner b{font-size:18px}.maparea svg{min-height:220px}.zoom{top:auto;bottom:28%}#go{width:100%;text-align:center}}@media(max-width:395px){.stations{grid-template-columns:1fr}.swap{position:absolute;right:27px;margin-bottom:66px;z-index:2;font-size:13px;min-height:24px;padding:1px 10px}.field:last-child .list{right:auto}.list{max-width:100%}}
+#map,#calc{scroll-margin-top:16px}#calc{margin-top:clamp(25px,4vw,46px)}.backline{display:flex;justify-content:flex-end;margin-top:10px}.backline a{font-size:14px;text-decoration:none;font-weight:650;padding:6px 3px}.backline a:hover{text-decoration:underline}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}#mapmessage{max-width:none;line-height:1.7}#any{font-weight:650}#activeRoute{display:flex;align-items:baseline;gap:3px 24px;flex-wrap:wrap;margin:5px 0 1px;font-size:14px}#activeRoute strong{color:#193f6e;overflow-wrap:anywhere}#calc{outline:none}#picked p b{white-space:nowrap}#result small{display:block}#home{padding-block:clamp(12px,1.5vw,22px)}#map{scroll-margin-top:18px}</style></head>
+<body><main id="home">
+<section id="map" aria-label="上海地铁单程涨额地图"><div class="storynav"><b>选一个上班地点</b><div class="chips" id="dest"></div></div>
+<div class="sheet"><div class="maptools"><div class="legend"><b>单程多付</b><span><i style="background:#397d87"></i>不变</span><span><i style="background:#d8a036"></i>1 元</span><span><i style="background:#e06d3e"></i>2 元</span><span><i style="background:#ac2e56"></i>3 元</span></div>
+<p id="mapmessage">以上是上海主要的通勤地，您可以选择符合您的通勤地，并点击起始点，或者<a href="#calc" id="any">输入任意起始站和终点站</a>。</p>
+<div id="activeRoute" aria-live="polite" aria-atomic="true"><span>当前您的起始站是：<strong id="activeStart"></strong></span><span>终点站是：<strong id="activeEnd"></strong></span></div></div>
+<div class="maparea" id="area"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 740" id="svg" aria-label="上海地铁站点票价涨额示意图，可在下方计算器输入站名选择任意车站" role="img"></svg><div class="zoom"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button><button id="reset">全图</button></div><div class="tip" hidden id="tip"></div></div>
+<div class="strip"><div id="picked"></div><a href="#calc" class="btn primary" id="go">算这趟通勤的月账单 ↓</a></div></div>
+<p class="note">颜色表示从各站到所选终点的单程涨额，深蓝线为估算的最短路径。站位仅作示意，不能据此推算各区居民的平均涨幅。</p>
+</section>
+
+<section id="calc" aria-label="通勤月账单" tabindex="-1">
+<div class="sheet form"><div class="chips mode" id="modes"><button class="on" data-mode="route">查起终点</button><button data-mode="km">按里程算</button></div>
+<div id="stationPanel"><div class="stations"><div class="field"><label for="from">出发站</label><input id="from" autocomplete="off" placeholder="输入站名"><div class="list" id="fromList" hidden></div></div><button id="swap" class="swap" aria-label="交换起终点">⇄</button><div class="field"><label for="to">到达站</label><input id="to" autocomplete="off" placeholder="输入站名"><div class="list" id="toList" hidden></div></div></div><p class="hint">输入部分站名即可搜索。里程按轨道最短路径估算，请以官方票价为准。</p></div>
+<div id="kmline" hidden><label for="km">单程计价里程（公里）</label><input id="km" min="0.001" max="125" type="number" step="0.001" value="24.339"></div>
+<div class="amount"><label for="count">月乘车次数<input id="count" type="number" value="42" step="1" min="1" max="300"></label><div class="chips" id="freq"></div></div>
+<label for="channel">调价前的支付方式</label><select id="channel"><option value="70">原享满 70 元后九折的交通卡等</option><option value="0" selected>原按全价支付，未享满额优惠</option></select>
+<div id="errors" role="alert" hidden class="warn"></div>
+<div id="answer" aria-live="polite"><p id="routeInfo"></p><p class="warn" id="warning" hidden></p><div id="result"></div></div>
+</div>
+<div class="backline"><a href="#map">↑ 返回地图</a></div></section>
+</main>
+<footer><details><summary>里程怎么来？为什么可能和实际扣款不同？</summary>
+<p>按公开分站里程表相邻站的累计里程之差建图，换乘按同站相连计算，选加总里程最短的路径。它可能比实际乘车路线更短、换乘更多。不是两点直线距离，也不作为出行导航。1—18 号线和浦江线共 414 个站点选项。国家会展中心分列两站。线路含 4 号线闭环和 5、10、11 号线支线。未计磁浮、金山铁路、市域机场线及其他市域线。</p>
+<p>站表来自公开资料，与运营方结算表可能有出入。站位为手工绘制的线网示意。换乘衔接、出站换乘条件、线路更新及运营计价里程差异，均可能影响扣费。距新旧票价分界点 500 米内会额外提示，这只是编辑提醒范围。建议用 Metro 大都会“服务 → 票价查询”核对单程票价。</p>
+<p>旧价 6 公里内 3 元，随后每 10 公里加 1 元。新价 4 公里内 3 元，后续各档上限为 8、12、16、23、30、40、50 公里，之后每 15 公里加 1 元。恰好到上限仍属原档。票价分别按同一线路里程估算。</p></details>
+<details><summary>选站依据与数据来源</summary><p>线网图借鉴了<a href="https://mp.weixin.qq.com/s/RXo326P98jxjjCHymJ4yMw" target="_blank" rel="noopener">《你在暴击区间吗》</a>固定一端比较票价的思路。这里固定上班地点，以车站为单位独立测算。</p><p><a href="https://www.toutiao.com/article/7267083785907454476/" target="_blank" rel="noopener">上海规划资源《上海轨道交通通勤特征研究》</a>用于选取职住片区。跨城示例参考<a href="https://shplanning.com.cn/uploads/20250122/4856cc0c22d5942c99c39b4751014110.pdf" target="_blank" rel="noopener">长三角跨城通勤报告图 42</a>，仅示意沪昆交界的相邻站点。</p><p>许志榕在《上海城市规划》2016 年第 2 期用 2015 年 4 月交通卡数据识别了就业中心与大型居住社区之间的通勤方向。2024 年发表于《城市轨道交通研究》的研究在图 6 展示了居住地与工作地的集聚差异。历史研究用于选取场景，未将旧客流当作当前客流。</p>
+<p><a href="https://www.shplanning.com.cn/information/detail/id/161.html" target="_blank" rel="noopener">上海市职住关系和通勤特征分析研究</a> · <a href="https://umt1998.tongji.edu.cn/cn/article/pdf/preview/10.16037/j.1007-869x.2024.06.005.pdf#page=4" target="_blank" rel="noopener">上海轨道通勤研究，图 6</a></p>
+<p><a href="https://www.shanghai.gov.cn/gwk/search/content/f57b63885c514c829ee269ed589ab2b9" target="_blank" rel="noopener">上海市发改委基准票价</a> · <a href="https://www.jfdaily.com/sgh/detail?id=4099387" target="_blank" rel="noopener">申通地铁配套优惠</a> · <a href="https://www.thepaper.cn/newsDetail_forward_34600010" target="_blank" rel="noopener">计次票续购</a> · <a href="https://www.kankanews.com/detail/xMwLbB3p7yD" target="_blank" rel="noopener">最短路径说明</a> · <a href="https://ditu.amap.com/ssr/subway/shanghai-3100" target="_blank" rel="noopener">高德线网</a> · <a href="https://fgw.sh.gov.cn/25价格信息指南定稿.pdf" target="_blank" rel="noopener">旧版满额优惠</a> · <a href="https://sh.people.com.cn/n2/2026/1124/c176737-41759932.html" target="_blank" rel="noopener">新旧票价案例</a></p><p id="src"></p></details>
+
+</footer>
+<script>(function run(lines,pos){
+function engine(ls){
+ const G=new Map(), L=new Map()
+ for(let [i,a] of ls) a.forEach(([n,m],j)=>{
+ if(!G.has(n)){G.set(n,[]);L.set(n,new Set())} L.get(n).add(i)
+ if(j){let [p,q]=a[j-1]; G.get(n).push([p,m-q,i]);G.get(p).push([n,m-q,i])}
+ })
+ const names=[...G.keys()].sort((a,b)=>a.localeCompare(b,'zh-CN'))
+ function route(to){
+ let dist={[to]:0},next={},line={},queue=[to]
+ while(queue.length){let j=0;for(let i=1;i<queue.length;i++)if(dist[queue[i]]<dist[queue[j]])j=i
+ let u=queue.splice(j,1)[0]
+ for(let [v,d,l] of G.get(u)){let w=dist[u]+d;if(w<(dist[v]??Infinity)){dist[v]=w;next[v]=u;line[v]=l;if(!queue.includes(v))queue.push(v)}}}
+ return {dist,next,line}
+ }
+ const steps=[4000,8000,12000,16000,23000,30000,40000,50000,65000,80000,95000,110000,125000]
+ function fare(m){return [m<=6000?3:3+Math.ceil((m-6000)/10000),3+steps.filter(t=>m>t).length]}
+ const pass=[[35,190],[45,210],[60,270],[90,390]]
+ function pay(f,n,threshold){let k=Math.min(n,Math.ceil(threshold/f));return f*(9*n+k)}
+ function costs(f,n){
+ let dp=[{val:0,tix:[],extra:0,waste:0}];
+ for(let i=1;i<=n;i++){
+ let best={val:pay(f,i,90),tix:[],extra:i,waste:0}
+ for(let [size,price] of pass){
+ let prev=dp[Math.max(0,i-size)],val=price*10+prev.val
+ if(val<best.val||val===best.val&&prev.tix.length+1<best.tix.length)best={val,tix:[size,...prev.tix],extra:prev.extra,waste:prev.waste+Math.max(size-i,0)}
+ }
+ dp.push(best)
+ }
+ return {...dp[n],regular:pay(f,n,90),single:pass.map(([s,p])=>10*p+pay(f,Math.max(n-s,0),90))}
+ }
+ return {names,L,route,fare,pass,pay,costs,steps}
+}
+function mount(){
+const $=id=>document.getElementById(id), E=engine(lines), money=v=>'¥'+(v/10).toFixed(v%10?1:0),change=v=>v===0?'持平':(v>0?'多付 ':'少付 ')+money(Math.abs(v)),color=['#397d87','#d8a036','#e06d3e','#ac2e56'],btn=(t,v,on=false)=>`<button data-v="${v}" class="${on?'on':''}" aria-pressed="${!!on}">${t}</button>`
+let from='松江大学城',to='漕河泾开发区',mode='route',net=E.route(to),z=1,vx=490,vy=370,drag=null
+const targets=['漕河泾开发区','人民广场','张江高科','静安寺','长寿路','陆家嘴']
+const lineName=i=>i===19?'浦江线':i+'号线'
+function listLines(n){return [...E.L.get(n)].map(lineName).join(' / ')}
+const svg=$('svg'),tip=$('tip')
+function setView(){
+ vx=Math.min(980-490/z,Math.max(490/z,vx));vy=Math.min(740-370/z,Math.max(370/z,vy))
+ svg.setAttribute('viewBox',[vx-490/z,vy-370/z,980/z,740/z].join(' '));svg.style.touchAction=z>1?'none':'pan-y pinch-zoom';svg.style.cursor=z>1?'grab':'pointer';tip.hidden=true
+}
+function zoom(k){z=Math.max(1,Math.min(5,k));if(z===1){vx=490;vy=370}setView()}
+$('plus').onclick=()=>{if(z===1){vx=(pos[from][0]+pos[to][0])/2;vy=(pos[from][1]+pos[to][1])/2}zoom(z*1.6)}
+$('minus').onclick=()=>zoom(z/1.6);$('reset').onclick=()=>zoom(1)
+function point(e){let a=svg.createSVGPoint();a.x=e.clientX;a.y=e.clientY;return a.matrixTransform(svg.getScreenCTM().inverse())}
+function nearest(e){let {x,y}=point(e),res=null,r=17/Math.sqrt(z);for(let n of E.names){let [u,v]=pos[n],d=Math.hypot(x-u,y-v);if(d<r){res=n;r=d}}return res}
+function peek(e){
+ let n=nearest(e);tip.hidden=!n;if(!n)return
+ let d=net.dist[n],[a,b]=E.fare(d),bounds=$('area').getBoundingClientRect()
+ tip.innerHTML=n===to?'<b>'+to+'</b>　当前终点<br>'+listLines(to):
+  '<b>'+n+' → '+to+'</b><br>约 '+(d/1000).toFixed(2)+' 公里<br>'+a+' 元 → '+b+' 元　<strong>'+(b===a?'票价不变':'上涨 '+(b-a)+' 元')+'</strong>'
+ const px=e.clientX-bounds.left,py=e.clientY-bounds.top,w=tip.offsetWidth,h=tip.offsetHeight
+ const left=px+12+w<=bounds.width-4?px+12:px-12-w,top=py-h-10>=4?py-h-10:py+12
+ tip.style.left=Math.max(4,Math.min(bounds.width-w-4,left))+'px';tip.style.top=Math.max(4,Math.min(bounds.height-h-4,top))+'px'
+}
+svg.onpointerdown=e=>{drag=[e.clientX,e.clientY,vx,vy,false];if(svg.setPointerCapture)svg.setPointerCapture(e.pointerId)}
+svg.onpointermove=e=>{if(drag){let dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(Math.hypot(dx,dy)>5)drag[4]=true;if(z>1&&drag[4]){let scale=svg.getScreenCTM().a;vx=drag[2]-dx/scale;vy=drag[3]-dy/scale;setView()}}else if(e.pointerType!=='touch')peek(e)}
+svg.onpointerup=e=>{if(drag&&!drag[4]){let n=nearest(e);if(n&&n!==to)select(n,to,false)}drag=null;tip.hidden=true}
+svg.onpointercancel=()=>{drag=null;tip.hidden=true};svg.onpointerleave=()=>tip.hidden=true
+function draw(){
+ const path=[from];while(path.at(-1)!==to&&path.length<420)path.push(net.next[path.at(-1)])
+ let d=net.dist[from],[a,b]=E.fare(d)
+ const dests=[...new Set([...targets,to])]
+ $('dest').innerHTML=dests.map(n=>btn(n,n,n===to)).join('')
+ $('activeStart').textContent=from; $('activeEnd').textContent=to
+ let city=lines.map(([i,seq])=>`<polyline points="${seq.map(([n])=>pos[n].join(',')).join(' ')}" fill="none" stroke="#bdcccf" stroke-width="3" stroke-linejoin="round"/>`).join('')
+ city+=`<polyline points="${path.map(n=>pos[n].join(',')).join(' ')}" fill="none" stroke="#193f6e" stroke-width="6" stroke-linejoin="round"/>`
+ for(let n of E.names){let [x,y]=pos[n],[a,b]=E.fare(net.dist[n]);city+=`<circle cx="${x}" cy="${y}" r="${E.L.get(n).size>1?6.2:5.3}" stroke="white" stroke-width="1.25" fill="${color[b-a]}"/>`}
+ let labels=[],taken=[]
+ function label(n,main=false){
+ let [x,y]=pos[n],w=(main?23:20)*n.length+8
+ for(let [u,v] of [[x+11,y-12],[x-w-10,y-12],[x+11,y+24],[x-w-10,y+24],[x-w/2,y-20],[x-w/2,y+33]]){
+ if(u<6||u+w>966||v<24||v>736||taken.some(([l,r,t,b])=>u<r&&u+w>l&&v>t&&v-23<b))continue
+ if(path.some(p=>{let [xx,yy]=pos[p];return p!==n&&xx>=u-7&&xx<=u+w+7&&yy>=v-20&&yy<=v+6}))continue
+ taken.push([u-7,u+w+7,v-26,v+8]);labels.push(`<text class="maplabel" x="${u}" y="${v}" ${main?'style="fill:#143b66;font-size:23px"':''}>${n}</text>`);break
+ }}
+ label(to,true);label(from,true)
+ for(let n of ['西岑','花桥','嘉定北','美兰湖','富锦路','基隆路','市光路','顾村公园','曹路','虹桥火车站','七宝','泗泾','松江大学城','人民广场','漕河泾开发区','张江高科','龙阳路','周浦东','奉贤新城','滴水湖','迪士尼','莘庄','航头','金运路','徐家汇','浦东1号2号航站楼'])if(n!==from&&n!==to)label(n)
+ for(let n of [from,to]){let [x,y]=pos[n];city+=`<circle cx="${x}" cy="${y}" r="10" stroke="#16365b" stroke-width="3" fill="${n===to?'#16365b':'#fff'}"/><circle cx="${x}" cy="${y}" r="5.7" fill="${n===to?'#fff':color[b-a]}"/>`}
+ svg.innerHTML=city+labels.join('')
+ $('picked').innerHTML=`<strong>${from} → ${to}</strong><p>约 ${(Math.round(d/10)/100).toFixed(2)} 公里　${a} 元 → ${b} 元　<b>${change(10*(b-a))}</b></p>`
+}
+function select(x,y,reset=true){
+ if(x===y||!pos[x]||!pos[y])return
+ from=x;to=y;net=E.route(to);$('from').value=x;$('to').value=y
+ if(reset)zoom(1);draw();switchMode('route')
+}
+function delegated(id,fn){$(id).onclick=e=>{let t=e.target.closest('button');if(t)fn(t.dataset.v)}}
+delegated('dest',n=>select(n===from?to:from,n));
+$('swap').onclick=()=>select(to,from)
+const aliases={'浦东1号2号航站楼':'浦东国际机场 浦东机场','上海松江站':'松江南站','浦东南路':'东昌路','向城路':'浦电路4号线','国家会展中心（2号线）':'徐泾东','国家会展中心（17号线）':'诸光路','虹桥2号航站楼':'虹桥机场','虹桥1号航站楼':'虹桥机场'}
+const normalize=s=>s.trim().replace(/[ ·（）()]/g,'').replace(/站$/,'')
+function commit(){
+ let a=$('from').value.trim(),b=$('to').value.trim()
+ if(!E.L.has(a)||!E.L.has(b)||a===b){error(a===b&&a?'请选两个不同的站点。':'请从下拉列表中选择完整的起终点。');return}
+ if(a!==from||b!==to)select(a,b);else render()
+}
+for(let id of ['from','to']){
+ let el=$(id),list=$(id+'List'),items=[],ix=0
+ function accept(n){el.value=n;list.hidden=true;commit();el.blur?.()}
+ function show(all){
+ let q=all?'':normalize(el.value)
+ items=E.names.filter(n=>!q||normalize(n).includes(q)||(aliases[n]||'').includes(q))
+ if(!q)items=[...new Set([el.value,...targets,...'七宝 泗泾 松江大学城 周浦东 顾村公园 金运路 兆丰路'.split(' '),...items])].filter(n=>E.L.has(n))
+ else items.sort((a,b)=>Number(b===el.value)-Number(a===el.value)||Number(normalize(b).startsWith(q))-Number(normalize(a).startsWith(q)))
+ ix=0;list.innerHTML=items.map((n,j)=>`<button tabindex="-1" class="${j?'':'sel'}" data-v="${j}">${n}<small>${listLines(n)}</small></button>`).join('')||'<p>没有匹配的站名</p>';list.hidden=false;list.scrollTop=0
+ }
+ el.onfocus=()=>{el.select();show(true)};el.onclick=()=>{if(list.hidden)show(true)}
+ el.oninput=()=>{show(false);error('请选好站点后查看结果。')}
+ el.onkeydown=e=>{if(e.isComposing)return;if(e.key==='Escape'){list.hidden=true;el.value=id==='from'?from:to;commit();return}
+ if(e.key==='Enter'&&items[ix]&&!list.hidden){e.preventDefault();accept(items[ix]);el.blur()}
+ else if(['ArrowUp','ArrowDown'].includes(e.key)&&items.length){e.preventDefault();ix=(ix+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;Array.from(list.children).forEach((t,j)=>t.classList.toggle('sel',j===ix));list.children[ix].scrollIntoView({block:'nearest'})}}
+ list.onmousedown=e=>e.preventDefault();delegated(id+'List',j=>accept(items[j]))
+ el.onblur=()=>setTimeout(()=>{if(document.activeElement===el||mode!=='route')return;list.hidden=true;if(!E.L.has(el.value)&&items.length===1)el.value=items[0];if(document.activeElement!==$('from')&&document.activeElement!==$('to'))commit()},170)
+}
+function error(t){$('answer').hidden=true;$('errors').hidden=false;$('errors').textContent=t}
+function switchMode(v){
+ mode=v
+ for(let [panel,m] of [['stationPanel','route'],['kmline','km']])$(panel).hidden=mode!==m
+ for(let b of $('modes').children){b.classList.toggle('on',b.dataset.mode===mode);b.setAttribute('aria-pressed',b.dataset.mode===mode)}
+ if(mode==='route'){$('from').value=from;$('to').value=to;$('fromList').hidden=$('toList').hidden=true}
+ render()
+}
+$('modes').onclick=e=>{if(e.target.dataset.mode){
+ let m=mode==='km'?Math.round(+$('km').value*1000):net.dist[from]
+ if(e.target.dataset.mode==='km'&&mode==='route')$('km').value=m/1000
+ switchMode(e.target.dataset.mode)}}
+function render(){
+ let n=+$('count').value
+ $('freq').innerHTML=[22,35,42,45,60,90].map(j=>btn(j+'次',j,n===j)).join('')
+ if(n<1||n>300||!Number.isInteger(n))return error('请填写 1 到 300 之间的整数次数。')
+ if(mode==='route'&&($('from').value!==from||$('to').value!==to))return error('请从站名列表中选好起终点。')
+ let m=mode==='km'?Math.round(+$('km').value*1000):net.dist[from]
+ if(mode==='km'&&(!(m>0)||m>125000))return error('请输入大于 0 且不超过 125 的公里数。')
+ let [a,b]=E.fare(m)
+ let base=+$('channel').value,old=base?E.pay(a,n,base):a*n*10,c=E.costs(b,n),save=c.regular-c.val
+ let desc=mode==='route'?from+' → '+to+'　约 '+(Math.round(m/10)/100).toFixed(2)+' 公里':m/1000+' 公里'
+ $('routeInfo').textContent=desc+'　'+(a?a+' 元 → ':'')+b+' 元 / 次'
+ let edge=[...E.steps.slice(0,-1),...Array.from({length:12},(_,i)=>6000+i*10000)].sort((x,y)=>Math.abs(m-x)-Math.abs(m-y))[0]
+ $('warning').hidden=mode!=='route'||Math.abs(edge-m)>500
+ $('warning').textContent='估算里程接近 '+edge/1000+' 公里分界。请核对 Metro 大都会的单程票价。'
+ let plan=c.tix.length?c.tix.map(t=>t+' 次票').join(' + ')+(c.extra?' + '+c.extra+' 次普通支付':''):'普通支付'
+ let small=c.tix.length?(c.tix.length>1?'用完再续购。':'')+(c.waste?'剩余 '+c.waste+' 次，已按整张票价计算。':'票内次数全部用完。'):'本次无需购买计次票。'
+ $('result').innerHTML=`<div class="banner"><div><span>${n} 次出行 · 推荐</span><b>${plan}</b><small>${small}</small></div><div class="big">${money(c.val)}</div></div>
+ <div class="bill"><div><small>调价后都用普通支付</small><strong>${money(c.regular)}</strong><span>${save?'推荐方案可省 '+money(save):'已是最低费用'}</span></div><div><small>调价前${base?'享满额优惠':'按全价支付'}</small><strong>${money(old)}</strong><span>${'采用推荐后较原来'+change(c.val-old)}</span></div></div>`
+ $('answer').hidden=false;$('errors').hidden=true
+}
+for(let id of ['km','count','channel'])$(id).oninput=render
+delegated('freq',v=>{$('count').value=v;render()})
+$('src').innerHTML='分站里程表（维基百科）　'+Array.from({length:19},(_,j)=>`<a href="https://zh.wikipedia.org/wiki/上海轨道交通${lineName(j+1)}" target="_blank" rel="noopener">${j===18?'浦江线':j+1}</a>`).join(' · ')
+$('go').onclick=()=>switchMode('route')
+$('any').onclick=()=>switchMode('route')
+select(from,to)
+}
+mount()
+})([[1,[["莘庄",0],["外环路",1303],["莲花路",2762],["锦江乐园",4395],["上海南站",6484],["漕宝路",8145],["上海体育馆",9679],["徐家汇",10957],["衡山路",12430],["常熟路",13586],["陕西南路",14525],["一大会址·黄陂南路",15932],["人民广场",17490],["新闸路",18410],["汉中路",19385],["上海火车站",20184],["中山北路",21555],["延长路",23037],["上海马戏城",24033],["汶水路",25466],["彭浦新村",27029],["共康路",28426],["通河新村",29851],["呼兰路",30881],["共富新村",32658],["宝安公路",34301],["友谊西路",35615],["富锦路",36889]]],[2,[["蟠祥路·国家会计学院",0],["国家会展中心（2号线）",1640],["虹桥火车站",3482],["虹桥2号航站楼",4172],["淞虹路",10092],["北新泾",11459],["威宁路",12719],["娄山关路",14380],["中山公园",15998],["江苏路",17464],["静安寺",18889],["南京西路",20379],["人民广场",21709],["南京东路",22834],["陆家嘴",24668],["浦东南路",26035],["世纪大道",27280],["上海科技馆",29090],["世纪公园",30544],["龙阳路",31644],["张江高科",34585],["金科路",35978],["广兰路",38033],["唐镇",41426],["创新中路",43214],["华夏东路",45314],["川沙",48070],["凌空路",50665],["远东大道",53735],["海天三路",59653],["浦东1号2号航站楼",61940]]],[3,[["上海南站",0],["石龙路",1314],["龙漕路",2798],["漕溪路",3823],["宜山路",5361],["虹桥路",6670],["延安西路",8131],["中山公园",9232],["金沙江路",10739],["曹杨路",11642],["镇坪路",13015],["中潭路",14488],["上海火车站",16215],["宝山路",18232],["东宝兴路",19305],["虹口足球场",20616],["赤峰路",21766],["大柏树",22677],["江湾镇",24477],["殷高西路",26080],["长江南路",27595],["淞发路",29285],["张华浜",30798],["淞滨路",32338],["水产路",33579],["宝杨路",35334],["友谊路",36363],["铁力路",38067],["江杨北路",40148]]],[4,[["宜山路",0],["虹桥路",1323],["延安西路",2784],["中山公园",3885],["金沙江路",5392],["曹杨路",6295],["镇坪路",7668],["中潭路",9141],["上海火车站",10868],["宝山路",12885],["海伦路",14428],["临平路",15492],["大连路",16692],["杨树浦路",17514],["浦东大道",18883],["世纪大道",20349],["向城路",21256],["蓝村路",22578],["塘桥",23730],["南浦大桥",25893],["西藏南路",27101],["鲁班路",28503],["大木桥路",29815],["东安路",30698],["上海体育场",31918],["上海体育馆",32603],["宜山路",33747]]],[5,[["东川路",11116],["金平路",12575],["华宁路",14062],["文井路",15508],["闵行开发区",16613]]],[5,[["莘庄",0],["春申路",1588],["银都路",2663],["颛桥",5420],["北桥",7971],["剑川路",10147],["东川路",11116],["江川路",12603],["西渡",14599],["萧塘",17346],["奉浦大道",20087],["环城东路",22429],["望园路",24328],["金海湖",25544],["奉贤新城",27198]]],[6,[["港城路",0],["外高桥保税区北",1621],["航津路",3156],["外高桥保税区南",4862],["洲海路",6900],["五洲大道",7975],["东靖路",9294],["巨峰路",10404],["五莲路",11365],["博兴路",12311],["金桥路",13167],["云山路",14323],["德平路",15305],["北洋泾路",16635],["民生路",17552],["源深体育中心",18459],["世纪大道",19349],["浦电路",20386],["蓝村路",21351],["上海儿童医学中心",22403],["临沂新村",23689],["高科西路",24861],["东明路",26315],["高青路",27825],["华夏西路",29244],["上南路",30037],["灵岩南路",31130],["东方体育中心",32657]]],[7,[["美兰湖",0],["罗南新村",1347],["潘广路",4177],["刘行",5157],["顾村公园",6857],["祁华路",9566],["上海大学",11257],["南陈路",12194],["上大路",13537],["场中路",14883],["大场镇",16115],["行知路",17152],["大华三路",18443],["新村路",19558],["岚皋路",20402],["镇坪路",21989],["长寿路",23004],["昌平路",23835],["静安寺",25156],["常熟路",26247],["肇嘉浜路",27932],["东安路",28911],["龙华中路",29639],["后滩",31886],["长清路",33149],["耀华路",34075],["云台路",34778],["高科西路",35851],["杨高南路",37354],["锦绣路",38767],["芳华路",40210],["龙阳路",42050],["花木路",43425]]],[8,[["市光路",0],["嫩江路",882],["翔殷路",1962],["黄兴公园",3010],["延吉中路",3936],["黄兴路",5209],["江浦路",6258],["鞍山新村",7136],["四平路",7964],["曲阳路",9021],["虹口足球场",10501],["西藏北路",11778],["中兴路",13004],["曲阜路",14239],["人民广场",15320],["大世界",16081],["老西门",17085],["陆家浜路",17910],["西藏南路",19073],["中华艺术宫",21114],["耀华路",21858],["成山路",22806],["杨思",24004],["东方体育中心",25597],["凌兆新村",26917],["芦恒路",29650],["浦江镇",32105],["江月路",33528],["联航路",34578],["沈杜公路",36020]]],[9,[["上海松江站",0],["醉白池",1795],["松江体育中心",3532],["松江新城",5155],["松江大学城",7757],["洞泾",11138],["佘山",13343],["泗泾",17211],["九亭",23457],["中春路",25720],["七宝",27025],["星中路",28905],["合川路",30761],["漕河泾开发区",32096],["桂林路",34128],["宜山路",35815],["徐家汇",37320],["肇嘉浜路",38709],["嘉善路",39772],["打浦桥",40647],["马当路",41489],["陆家浜路",42434],["小南门",43909],["商城路",46307],["世纪大道",47286],["杨高中路",49721],["芳甸路",50786],["蓝天路",52907],["台儿庄路",55213],["金桥",56758],["金吉路",58455],["金海路",59479],["顾唐路",61190],["民雷路",62315],["曹路",63821]]],[10,[["航中路",0],["紫藤路",1121],["龙柏新村",2407],["龙溪路",4660]]],[10,[["虹桥火车站",0],["虹桥2号航站楼",696],["虹桥1号航站楼",2722],["上海动物园",4738],["龙溪路",5982],["水城路",7285],["伊犁路",8452],["宋园路",9252],["虹桥路",10305],["交通大学",11593],["上海图书馆",12738],["陕西南路",14356],["一大会址·新天地",15947],["老西门",16827],["豫园",18228],["南京东路",19425],["天潼路",20097],["四川北路",21070],["海伦路",22014],["邮电新村",23195],["四平路",24175],["同济大学",25149],["国权路",25993],["五角场",27023],["江湾体育场",27652],["三门路",28936],["殷高东路",29926],["新江湾城",30741],["国帆路",32064],["双江路",35601],["高桥西",36573],["高桥",37880],["港城路",39026],["基隆路",40574]]],[11,[["花桥",0],["光明路",1267],["兆丰路",4567],["安亭",5696],["上海汽车城",7507],["昌吉东路",9725],["上海赛车场",15240],["嘉定新城",18327]]],[11,[["嘉定北",0],["嘉定西",1944],["白银路",5863],["嘉定新城",7750],["马陆",10646],["陈翔公路",14306],["南翔",16492],["桃浦新村",19729],["武威路",21366],["祁连山路",22644],["李子园",24024],["上海西站",25334],["真如",26912],["枫桥路",28031],["曹杨路",28753],["隆德路",29765],["江苏路",31122],["交通大学",33776],["徐家汇",34681],["上海游泳馆",36445],["龙华",37911],["云锦路",38856],["龙耀路",39790],["东方体育中心",41954],["三林",45470],["三林东",46596],["浦三路",48209],["康恒路",49614],["御桥",51430],["罗山路",53939],["秀沿路",55736],["康新公路",58037],["迪士尼",63111]]],[12,[["七莘路",0],["虹莘路",1778],["顾戴路",2955],["东兰路",4778],["虹梅路",5788],["虹漕路",6943],["桂林公园",7908],["漕宝路",9192],["龙漕路",10222],["龙华",11346],["龙华中路",12644],["大木桥路",14096],["嘉善路",15070],["陕西南路",16675],["南京西路",18060],["汉中路",19670],["曲阜路",20953],["天潼路",21991],["国际客运中心",23696],["提篮桥",24579],["大连路",25392],["江浦公园",26647],["宁国路",27599],["隆昌路",29012],["爱国路",29926],["复兴岛",30760],["东陆路",32491],["巨峰路",33547],["杨高北路",34817],["金京路",35982],["申江路",37100],["金海路",39903]]],[13,[["金运路",0],["金沙江西路",1281],["丰庄",3371],["祁连山南路",4580],["真北路",6083],["大渡河路",7286],["金沙江路",8962],["隆德路",10178],["武宁路",11042],["长寿路",12051],["江宁路",12810],["汉中路",14402],["自然博物馆",15028],["南京西路",15915],["淮海中路",16870],["一大会址·新天地",18080],["马当路",18702],["世博会博物馆",20257],["世博大道",21908],["长清路",22964],["成山路",23947],["东明路",25344],["华鹏路",26808],["下南路",28169],["北蔡",29297],["陈春路",30277],["莲溪路",31516],["华夏中路",33105],["中科路",35165],["学林路",36473],["张江路",38030]]],[14,[["封浜",0],["乐秀路",1721],["临洮路",3348],["嘉怡路",4819],["定边路",6509],["真新新村",7459],["真光路",8603],["铜川路",9871],["真如",10747],["中宁路",11864],["曹杨路",12838],["武宁路",13999],["武定路",14760],["静安寺",15939],["一大会址·黄陂南路",18883],["大世界",19686],["豫园",20636],["陆家嘴",22101],["浦东南路",23171],["浦东大道",23827],["源深路",24999],["昌邑路",25884],["歇浦路",27231],["云山路",30053],["蓝天路",31324],["黄杨路",33241],["云顺路",34190],["浦东足球场",35714],["金粤路",37029],["桂桥路",38199]]],[15,[["紫竹高新区",0],["永德路",1849],["元江路",4705],["双柏路",7172],["曙建路",8095],["景西路",9285],["虹梅南路",10729],["景洪路",12422],["朱梅路",13636],["罗秀路",14502],["华东理工大学",16052],["上海南站",17676],["桂林公园",19504],["桂林路",20366],["吴中路",21388],["姚虹路",22663],["红宝石路",24060],["娄山关路",25667],["长风公园",27154],["大渡河路",27938],["梅岭北路",29159],["铜川路",30021],["上海西站",31437],["武威东路",33094],["古浪路",34129],["祁安路",35422],["南大路",36604],["丰翔路",37599],["锦秋路",38927],["顾村公园",41726]]],[16,[["龙阳路",0],["华夏中路",4355],["罗山路",7031],["周浦东",12008],["鹤沙航城",15617],["航头东",18211],["新场",21871],["野生动物园",26714],["惠南",32752],["惠南东",38508],["书院",49179],["临港大道",56261],["滴水湖",58819]]],[17,[["西岑",0],["东方绿舟",6315],["朱家角",9122],["淀山湖大道",14960],["漕盈路",18817],["青浦新城",21627],["汇金路",24142],["赵巷",28022],["嘉松中路",31079],["徐泾北城",33319],["徐盈路",34527],["蟠龙路",37063],["国家会展中心（17号线）",38563],["虹桥火车站",41086]]],[18,[["航头",0],["下沙",2008],["鹤涛路",4003],["沈梅路",6326],["繁荣路",7875],["周浦",9232],["康桥",11440],["御桥",14470],["莲溪路",15811],["北中路",17320],["芳芯路",18274],["龙阳路",19398],["迎春路",21673],["杨高中路",22305],["民生路",23234],["昌邑路",24423],["丹阳路",25857],["平凉路",26605],["江浦公园",27313],["江浦路",28432],["抚顺路",29504],["国权路",30319],["复旦大学",31740],["上海财经大学",33086],["殷高路",34622],["长江南路",36108],["通南路",37296],["长江西路",38260],["爱辉路",41280],["呼兰路",42646],["康文路",44220]]],[19,[["沈杜公路",0],["三鲁公路",1972],["闵瑞路",2985],["浦航路",3761],["东城一路",4942],["汇臻路",6294]]]],{"莘庄":[316,546],"外环路":[335,526],"莲花路":[353,507],"锦江乐园":[372,487],"上海南站":[390,467],"漕宝路":[410,438],"上海体育馆":[424,418],"徐家汇":[425,395],"衡山路":[444,373],"常熟路":[463,350],"陕西南路":[487,350],"一大会址·黄陂南路":[523,350],"人民广场":[534,314],"新闸路":[532,290],"汉中路":[504,268],"上海火车站":[504,238],"中山北路":[504,216],"延长路":[504,193],"上海马戏城":[504,178],"汶水路":[504,163],"彭浦新村":[504,148],"共康路":[504,132],"通河新村":[504,117],"呼兰路":[504,102],"共富新村":[504,85],"宝安公路":[505,68],"友谊西路":[505,51],"富锦路":[505,34],"蟠祥路·国家会计学院":[193,340],"国家会展中心（2号线）":[214,340],"虹桥火车站":[235,340],"虹桥2号航站楼":[256,340],"淞虹路":[296,315],"北新泾":[321,315],"威宁路":[346,315],"娄山关路":[366,315],"中山公园":[396,315],"江苏路":[429,315],"静安寺":[463,314],"南京西路":[501,314],"南京东路":[563,314],"陆家嘴":[595,314],"浦东南路":[628,314],"世纪大道":[651,343],"上海科技馆":[673,366],"世纪公园":[695,388],"龙阳路":[717,411],"张江高科":[757,411],"金科路":[779,411],"广兰路":[802,411],"唐镇":[824,411],"创新中路":[839,424],"华夏东路":[853,437],"川沙":[868,450],"凌空路":[885,464],"远东大道":[903,477],"海天三路":[920,491],"浦东1号2号航站楼":[937,504],"石龙路":[411,467],"龙漕路":[433,451],"漕溪路":[420,428],"宜山路":[396,406],"虹桥路":[388,363],"延安西路":[392,339],"金沙江路":[396,284],"曹杨路":[405,261],"镇坪路":[458,238],"中潭路":[481,238],"宝山路":[551,238],"东宝兴路":[562,213],"虹口足球场":[572,188],"赤峰路":[572,169],"大柏树":[572,151],"江湾镇":[572,132],"殷高西路":[587,110],"长江南路":[602,88],"淞发路":[603,75],"张华浜":[604,62],"淞滨路":[606,49],"水产路":[607,36],"宝杨路":[608,23],"友谊路":[589,23],"铁力路":[569,23],"江杨北路":[550,23],"海伦路":[591,238],"临平路":[625,238],"大连路":[658,238],"杨树浦路":[659,266],"浦东大道":[660,294],"向城路":[635,369],"蓝村路":[645,390],"塘桥":[621,404],"南浦大桥":[593,420],"西藏南路":[546,420],"鲁班路":[529,420],"大木桥路":[487,420],"东安路":[463,420],"上海体育场":[444,419],"东川路":[297,631],"金平路":[277,631],"华宁路":[257,631],"文井路":[237,631],"闵行开发区":[217,631],"春申路":[313,560],"银都路":[310,574],"颛桥":[307,589],"北桥":[303,603],"剑川路":[300,617],"江川路":[297,650],"西渡":[310,667],"萧塘":[323,684],"奉浦大道":[336,701],"环城东路":[360,701],"望园路":[384,701],"金海湖":[407,701],"奉贤新城":[431,701],"港城路":[779,115],"外高桥保税区北":[784,134],"航津路":[788,154],"外高桥保税区南":[793,173],"洲海路":[791,189],"五洲大道":[789,206],"东靖路":[786,222],"巨峰路":[784,238],"五莲路":[779,258],"博兴路":[774,278],"金桥路":[768,297],"云山路":[763,317],"德平路":[743,322],"北洋泾路":[724,328],"民生路":[704,333],"源深体育中心":[678,338],"浦电路":[663,367],"上海儿童医学中心":[635,414],"临沂新村":[625,438],"高科西路":[615,462],"东明路":[583,489],"高青路":[581,505],"华夏西路":[578,521],"上南路":[557,511],"灵岩南路":[533,514],"东方体育中心":[511,510],"美兰湖":[424,36],"罗南新村":[424,56],"潘广路":[424,76],"刘行":[424,96],"顾村公园":[424,116],"祁华路":[416,148],"上海大学":[431,149],"南陈路":[446,150],"上大路":[461,151],"场中路":[456,162],"大场镇":[451,174],"行知路":[445,185],"大华三路":[440,196],"新村路":[446,210],"岚皋路":[452,224],"长寿路":[461,266],"昌平路":[461,289],"肇嘉浜路":[463,393],"龙华中路":[463,444],"后滩":[488,454],"长清路":[512,464],"耀华路":[546,464],"云台路":[581,463],"杨高南路":[638,455],"锦绣路":[661,447],"芳华路":[684,440],"花木路":[738,386],"市光路":[711,114],"嫩江路":[709,131],"翔殷路":[706,149],"黄兴公园":[704,166],"延吉中路":[701,183],"黄兴路":[688,196],"江浦路":[674,209],"鞍山新村":[646,198],"四平路":[618,187],"曲阳路":[595,188],"西藏北路":[538,209],"中兴路":[538,239],"曲阜路":[538,268],"大世界":[546,342],"老西门":[546,364],"陆家浜路":[546,393],"中华艺术宫":[546,442],"成山路":[546,489],"杨思":[529,500],"凌兆新村":[515,544],"芦恒路":[516,564],"浦江镇":[517,584],"江月路":[519,605],"联航路":[520,625],"沈杜公路":[521,645],"上海松江站":[81,621],"醉白池":[94,606],"松江体育中心":[107,592],"松江新城":[120,577],"松江大学城":[133,562],"洞泾":[148,541],"佘山":[163,520],"泗泾":[197,493],"九亭":[242,463],"中春路":[262,450],"七宝":[282,437],"星中路":[302,427],"合川路":[322,416],"漕河泾开发区":[342,406],"桂林路":[370,406],"嘉善路":[487,393],"打浦桥":[505,393],"马当路":[516,393],"小南门":[580,384],"商城路":[620,350],"杨高中路":[711,359],"芳甸路":[745,352],"蓝天路":[778,345],"台儿庄路":[796,327],"金桥":[815,310],"金吉路":[833,292],"金海路":[851,274],"顾唐路":[877,274],"民雷路":[904,274],"曹路":[930,274],"航中路":[264,400],"紫藤路":[280,387],"龙柏新村":[296,375],"龙溪路":[312,362],"虹桥1号航站楼":[270,362],"上海动物园":[291,362],"水城路":[331,362],"伊犁路":[350,363],"宋园路":[369,363],"交通大学":[425,364],"上海图书馆":[450,366],"一大会址·新天地":[513,365],"豫园":[566,345],"天潼路":[563,268],"四川北路":[577,253],"邮电新村":[605,213],"同济大学":[635,171],"国权路":[652,155],"五角场":[666,145],"江湾体育场":[679,135],"三门路":[683,119],"殷高东路":[687,104],"新江湾城":[690,88],"国帆路":[694,72],"双江路":[725,92],"高桥西":[743,100],"高桥":[761,107],"基隆路":[807,115],"花桥":[83,110],"光明路":[104,110],"兆丰路":[126,110],"安亭":[147,110],"上海汽车城":[168,110],"昌吉东路":[186,97],"上海赛车场":[203,84],"嘉定新城":[240,109],"嘉定北":[196,42],"嘉定西":[211,64],"白银路":[225,87],"马陆":[262,130],"陈翔公路":[284,152],"南翔":[306,173],"桃浦新村":[321,181],"武威路":[336,190],"祁连山路":[352,198],"李子园":[367,207],"上海西站":[382,215],"真如":[392,239],"枫桥路":[391,255],"隆德路":[429,288],"上海游泳馆":[436,431],"龙华":[447,467],"云锦路":[468,481],"龙耀路":[490,496],"三林":[544,533],"三林东":[600,530],"浦三路":[628,530],"康恒路":[657,530],"御桥":[685,530],"罗山路":[744,530],"秀沿路":[769,541],"康新公路":[795,551],"迪士尼":[820,562],"七莘路":[279,499],"虹莘路":[298,496],"顾戴路":[316,493],"东兰路":[324,471],"虹梅路":[331,448],"虹漕路":[351,443],"桂林公园":[370,438],"国际客运中心":[597,262],"提篮桥":[631,256],"江浦公园":[681,229],"宁国路":[702,227],"隆昌路":[724,222],"爱国路":[739,222],"复兴岛":[754,222],"东陆路":[769,230],"杨高北路":[806,238],"金京路":[829,238],"申江路":[851,238],"金运路":[219,284],"金沙江西路":[242,284],"丰庄":[266,284],"祁连山南路":[289,284],"真北路":[320,284],"大渡河路":[351,284],"武宁路":[443,282],"江宁路":[483,267],"自然博物馆":[517,289],"淮海中路":[507,340],"世博会博物馆":[507,420],"世博大道":[513,440],"华鹏路":[606,489],"下南路":[630,489],"北蔡":[653,489],"陈春路":[677,489],"莲溪路":[700,489],"华夏中路":[739,475],"中科路":[763,475],"学林路":[786,475],"张江路":[810,475],"封浜":[200,203],"乐秀路":[222,210],"临洮路":[244,216],"嘉怡路":[265,223],"定边路":[287,229],"真新新村":[310,231],"真光路":[334,233],"铜川路":[357,235],"中宁路":[413,239],"武定路":[453,298],"源深路":[683,294],"昌邑路":[705,293],"歇浦路":[734,305],"黄杨路":[804,346],"云顺路":[831,347],"浦东足球场":[857,349],"金粤路":[884,350],"桂桥路":[910,351],"紫竹高新区":[407,633],"永德路":[401,618],"元江路":[395,603],"双柏路":[389,589],"曙建路":[383,574],"景西路":[377,559],"虹梅南路":[401,544],"景洪路":[425,529],"朱梅路":[416,514],"罗秀路":[408,498],"华东理工大学":[399,483],"吴中路":[364,390],"姚虹路":[358,374],"红宝石路":[362,345],"长风公园":[359,300],"梅岭北路":[354,260],"武威东路":[378,198],"古浪路":[373,182],"祁安路":[369,165],"南大路":[377,150],"丰翔路":[384,134],"锦秋路":[392,119],"周浦东":[744,579],"鹤沙航城":[747,603],"航头东":[749,626],"新场":[783,626],"野生动物园":[817,625],"惠南":[851,625],"惠南东":[876,647],"书院":[900,669],"临港大道":[925,691],"滴水湖":[949,713],"西岑":[26,418],"东方绿舟":[40,405],"朱家角":[54,392],"淀山湖大道":[67,378],"漕盈路":[80,363],"青浦新城":[93,349],"汇金路":[110,349],"赵巷":[127,349],"嘉松中路":[144,349],"徐泾北城":[160,352],"徐盈路":[177,355],"蟠龙路":[193,358],"国家会展中心（17号线）":[209,361],"航头":[677,655],"下沙":[677,639],"鹤涛路":[677,622],"沈梅路":[677,606],"繁荣路":[677,589],"周浦":[677,573],"康桥":[681,552],"北中路":[706,463],"芳芯路":[711,437],"迎春路":[714,385],"丹阳路":[697,272],"平凉路":[689,250],"抚顺路":[663,182],"复旦大学":[637,141],"上海财经大学":[621,126],"殷高路":[612,107],"通南路":[581,94],"长江西路":[559,100],"爱辉路":[532,101],"康文路":[478,102],"三鲁公路":[538,653],"闵瑞路":[556,660],"浦航路":[573,668],"东城一路":[585,685],"汇臻路":[596,701]});</script></body></html>
